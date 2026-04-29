@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>BER News Ticker mit fester Uhrzeit</title>
+
+<style>
+  body {
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+    font-family: Calibri, sans-serif;
+  }
+
+  /* Obere Leiste */
+  .headline-bar {
+    position: fixed;
+    bottom: 60px;
+    width: 100%;
+    height: 30px;
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 2px solid black;
+    box-sizing: border-box;
+  }
+
+  .headline-bar::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+  }
+
+  /* Ticker */
+  .ticker {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #c71a1a;
+    display: flex;
+    align-items: center;
+    border-top: 4px solid white;
+    border-bottom: 4px solid white;
+    box-sizing: border-box;
+  }
+
+  /* Uhr */
+  .clock {
+    background-color: black;
+    color: white;
+    font-size: 30px;
+    height: 100%;
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Nachrichtenbereich */
+  .messages {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .message {
+    position: absolute;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    animation: fadeCycle 190s infinite;
+  }
+
+  /* 20 Nachrichten mit 9.5 Sekunden Abstand */
+  .message:nth-child(1)  { animation-delay: 0s; }
+  .message:nth-child(2)  { animation-delay: 9.5s; }
+  .message:nth-child(3)  { animation-delay: 19s; }
+  .message:nth-child(4)  { animation-delay: 28.5s; }
+  .message:nth-child(5)  { animation-delay: 38s; }
+  .message:nth-child(6)  { animation-delay: 47.5s; }
+  .message:nth-child(7)  { animation-delay: 57s; }
+  .message:nth-child(8)  { animation-delay: 66.5s; }
+  .message:nth-child(9)  { animation-delay: 76s; }
+  .message:nth-child(10) { animation-delay: 85.5s; }
+  .message:nth-child(11) { animation-delay: 95s; }
+  .message:nth-child(12) { animation-delay: 104.5s; }
+  .message:nth-child(13) { animation-delay: 114s; }
+  .message:nth-child(14) { animation-delay: 123.5s; }
+  .message:nth-child(15) { animation-delay: 133s; }
+  .message:nth-child(16) { animation-delay: 142.5s; }
+  .message:nth-child(17) { animation-delay: 152s; }
+  .message:nth-child(18) { animation-delay: 161.5s; }
+  .message:nth-child(19) { animation-delay: 171s; }
+  .message:nth-child(20) { animation-delay: 180.5s; }
+
+  @keyframes fadeCycle {
+    0% { opacity: 0; visibility: hidden; }
+
+    /* schnelles Einblenden */
+    0.26% { opacity: 1; visibility: visible; }
+
+    /* 8 Sekunden sichtbar */
+    4.47% { opacity: 1; visibility: visible; }
+
+    /* 0.5 Sekunden weich ausfaden */
+    4.73% { opacity: 0; visibility: visible; }
+
+    /* 1 Sekunde Pause */
+    5% { opacity: 0; visibility: hidden; }
+
+    100% { opacity: 0; visibility: hidden; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="headline-bar">
+  Frankfurt Airport News
+</div>
+
+<div class="ticker">
+  <div class="clock" id="clock">00:00:00</div>
+
+  <div class="messages">
+    <div class="message">🔴 Willkommen am Flughafen Frankfurt</div>
+    <div class="message">🔴 Heute 10 Landungen aus Madrid</div>
+    <div class="message">🔴 11:00 Uhr Lufthansa "100 Years" aus Los Angeles</div>
+    <div class="message">🔴 11:40 Uhr Uzbekistan B787-8 nach Taschkent</div>
+    <div class="message">🔴 United Airlines heute mit 9 Landungen am FRA</div>
+    <div class="message">🔴 11:15 Uhr A350 China Airlines "Carbon Fiber" Abflug</div>
+    <div class="message">🔴 Air Canada mit 6 Flugbewegungen am FRA</div>
+    <div class="message">🔴 Wetter am FRA/EDDF: 6 bis 20 Grad und sonnig</div>
+    <div class="message">🔴 Condor heute mit 11 Landungen des A330neo</div>
+    <div class="message">🔴 SunExpress mit 6 Landungen am FRA</div>
+
+    <div class="message">🔴 Welcome to Frankfurt Airport</div>
+    <div class="message">🔴 10 landings from Madrid today</div>
+    <div class="message">🔴 11:00 am Lufthansa "100 Years" from Los Angeles</div>
+    <div class="message">🔴 11:40 am Uzbekistan B787-8 to Tashkent</div>
+    <div class="message">🔴 United Airlines with 9 landings today at FRA</div>
+    <div class="message">🔴 11:15 am A350 China Airlines "Carbon Fiber" Takeoff</div>
+    <div class="message">🔴 Air Canada with 6 movements today at FRA Airport</div>
+    <div class="message">🔴 Weather at FRA/EDDF: 6 to 20 degrees and sunny</div>
+    <div class="message">🔴 Condor with 11 A330neo landings today</div>
+    <div class="message">🔴 SunExpress with 6 landings at FRA</div>
+  </div>
+</div>
+
+<script>
+  function updateClockBerlin() {
+    const clock = document.getElementById('clock');
+    const now = new Date();
+    const options = {
+      timeZone: 'Europe/Berlin',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    };
+    clock.textContent = now.toLocaleTimeString('de-DE', options);
+  }
+
+  updateClockBerlin();
+  setInterval(updateClockBerlin, 1000);
+</script>
+
+</body>
+</html>
